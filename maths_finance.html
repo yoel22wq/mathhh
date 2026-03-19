@@ -1,0 +1,1521 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mathématiques pour l'Économie & la Finance</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=DM+Sans:wght@300;400;500&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #0f0e0c;
+    --paper: #f5f0e8;
+    --cream: #ede8dc;
+    --gold: #c8973a;
+    --gold-light: #e8b95a;
+    --rust: #b84c2a;
+    --sage: #4a6741;
+    --slate: #3a4a5c;
+    --muted: #7a7060;
+    --border: #d4cfc0;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--paper);
+    color: var(--ink);
+    line-height: 1.7;
+    font-size: 16px;
+  }
+
+  /* ── SIDEBAR ── */
+  .sidebar {
+    position: fixed;
+    left: 0; top: 0;
+    width: 260px; height: 100vh;
+    background: var(--ink);
+    color: var(--paper);
+    overflow-y: auto;
+    z-index: 100;
+    display: flex;
+    flex-direction: column;
+    border-right: 3px solid var(--gold);
+  }
+
+  .sidebar-header {
+    padding: 28px 24px 20px;
+    border-bottom: 1px solid rgba(255,255,255,0.1);
+  }
+
+  .sidebar-header .label {
+    font-size: 9px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--gold);
+    font-weight: 500;
+    margin-bottom: 8px;
+  }
+
+  .sidebar-header h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 17px;
+    font-weight: 700;
+    line-height: 1.3;
+  }
+
+  .nav-list {
+    list-style: none;
+    padding: 16px 0;
+    flex: 1;
+  }
+
+  .nav-list li a {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 24px;
+    text-decoration: none;
+    color: rgba(245,240,232,0.6);
+    font-size: 13px;
+    font-weight: 400;
+    transition: all 0.2s;
+    border-left: 3px solid transparent;
+  }
+
+  .nav-list li a:hover,
+  .nav-list li a.active {
+    color: var(--paper);
+    background: rgba(255,255,255,0.05);
+    border-left-color: var(--gold);
+  }
+
+  .nav-list li a .num {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    color: var(--gold);
+    min-width: 22px;
+  }
+
+  .sidebar-footer {
+    padding: 20px 24px;
+    border-top: 1px solid rgba(255,255,255,0.1);
+    font-size: 11px;
+    color: rgba(255,255,255,0.3);
+  }
+
+  /* ── MAIN ── */
+  .main {
+    margin-left: 260px;
+    min-height: 100vh;
+  }
+
+  /* ── HERO ── */
+  .hero {
+    background: var(--ink);
+    color: var(--paper);
+    padding: 80px 80px 60px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: -100px; right: -100px;
+    width: 500px; height: 500px;
+    background: radial-gradient(circle, rgba(200,151,58,0.12) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  .hero::after {
+    content: 'ℝ';
+    position: absolute;
+    right: 80px; bottom: -40px;
+    font-family: 'Playfair Display', serif;
+    font-size: 260px;
+    color: rgba(255,255,255,0.03);
+    line-height: 1;
+    pointer-events: none;
+  }
+
+  .hero .eyebrow {
+    font-size: 10px;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: var(--gold);
+    font-weight: 500;
+    margin-bottom: 20px;
+  }
+
+  .hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(36px, 4vw, 60px);
+    font-weight: 900;
+    line-height: 1.1;
+    margin-bottom: 24px;
+    max-width: 700px;
+  }
+
+  .hero h1 em {
+    font-style: italic;
+    color: var(--gold-light);
+  }
+
+  .hero p {
+    font-size: 17px;
+    color: rgba(245,240,232,0.65);
+    max-width: 560px;
+    font-weight: 300;
+    line-height: 1.8;
+  }
+
+  .hero-stats {
+    display: flex;
+    gap: 48px;
+    margin-top: 48px;
+    padding-top: 36px;
+    border-top: 1px solid rgba(255,255,255,0.1);
+  }
+
+  .hero-stat .n {
+    font-family: 'Playfair Display', serif;
+    font-size: 36px;
+    font-weight: 700;
+    color: var(--gold-light);
+    line-height: 1;
+  }
+
+  .hero-stat .l {
+    font-size: 12px;
+    color: rgba(245,240,232,0.4);
+    margin-top: 4px;
+    letter-spacing: 1px;
+  }
+
+  /* ── CONTENT ── */
+  .content {
+    padding: 0 80px 80px;
+  }
+
+  /* ── CHAPTER ── */
+  .chapter {
+    padding: 64px 0;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .chapter:last-child { border-bottom: none; }
+
+  .chapter-header {
+    display: flex;
+    align-items: flex-start;
+    gap: 28px;
+    margin-bottom: 44px;
+  }
+
+  .chapter-num {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 2px;
+    color: var(--gold);
+    background: rgba(200,151,58,0.1);
+    border: 1px solid rgba(200,151,58,0.3);
+    padding: 6px 12px;
+    border-radius: 2px;
+    white-space: nowrap;
+    margin-top: 6px;
+  }
+
+  .chapter-title-block h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(26px, 2.5vw, 38px);
+    font-weight: 700;
+    line-height: 1.2;
+    margin-bottom: 8px;
+  }
+
+  .chapter-title-block .subtitle {
+    font-size: 14px;
+    color: var(--muted);
+    font-weight: 400;
+    letter-spacing: 0.5px;
+  }
+
+  /* ── SECTION ── */
+  .section { margin-bottom: 40px; }
+
+  .section h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 22px;
+    font-weight: 700;
+    margin-bottom: 16px;
+    color: var(--ink);
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .section h3::before {
+    content: '';
+    display: block;
+    width: 28px;
+    height: 2px;
+    background: var(--gold);
+    flex-shrink: 0;
+  }
+
+  .section h4 {
+    font-size: 15px;
+    font-weight: 500;
+    margin: 20px 0 10px;
+    color: var(--slate);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    font-size: 12px;
+  }
+
+  .section p {
+    color: #2a2520;
+    margin-bottom: 14px;
+    font-size: 15.5px;
+    line-height: 1.8;
+  }
+
+  /* ── CARDS ── */
+  .card-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 20px;
+    margin: 24px 0;
+  }
+
+  .card {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 24px;
+    position: relative;
+  }
+
+  .card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0;
+    width: 3px; height: 100%;
+    border-radius: 4px 0 0 4px;
+  }
+
+  .card.gold::before { background: var(--gold); }
+  .card.rust::before { background: var(--rust); }
+  .card.sage::before { background: var(--sage); }
+  .card.slate::before { background: var(--slate); }
+
+  .card .card-title {
+    font-weight: 600;
+    font-size: 14px;
+    margin-bottom: 8px;
+    color: var(--ink);
+  }
+
+  .card p {
+    font-size: 14px;
+    color: var(--muted);
+    margin: 0;
+    line-height: 1.6;
+  }
+
+  /* ── THEOREM BOX ── */
+  .theorem {
+    background: var(--ink);
+    color: var(--paper);
+    border-radius: 4px;
+    padding: 28px 32px;
+    margin: 28px 0;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .theorem::before {
+    content: '⊢';
+    position: absolute;
+    right: 24px; top: 12px;
+    font-size: 40px;
+    opacity: 0.08;
+    font-family: 'Playfair Display', serif;
+  }
+
+  .theorem .thm-label {
+    font-size: 9px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--gold);
+    font-weight: 600;
+    margin-bottom: 10px;
+  }
+
+  .theorem p {
+    color: rgba(245,240,232,0.85);
+    font-size: 15px;
+    margin: 0;
+    font-style: italic;
+    line-height: 1.7;
+  }
+
+  .theorem .thm-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 17px;
+    font-weight: 700;
+    color: var(--gold-light);
+    margin-bottom: 10px;
+  }
+
+  /* ── EXAMPLE BOX ── */
+  .example {
+    background: #fffdf7;
+    border: 1px solid #e8e0cc;
+    border-left: 4px solid var(--gold);
+    border-radius: 0 4px 4px 0;
+    padding: 22px 26px;
+    margin: 22px 0;
+  }
+
+  .example .ex-label {
+    font-size: 9px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--gold);
+    font-weight: 600;
+    margin-bottom: 8px;
+  }
+
+  .example p {
+    font-size: 15px;
+    color: #3a3228;
+    margin-bottom: 8px;
+  }
+
+  .example p:last-child { margin-bottom: 0; }
+
+  /* ── FORMULA ── */
+  .formula {
+    background: var(--cream);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 20px 28px;
+    margin: 18px 0;
+    font-family: 'DM Mono', monospace;
+    font-size: 15px;
+    color: var(--ink);
+    text-align: center;
+    line-height: 2;
+  }
+
+  /* ── TABLE ── */
+  .truth-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 20px 0;
+    font-size: 14px;
+  }
+
+  .truth-table th {
+    background: var(--ink);
+    color: var(--gold);
+    padding: 10px 16px;
+    text-align: center;
+    font-family: 'DM Mono', monospace;
+    font-size: 13px;
+    font-weight: 500;
+  }
+
+  .truth-table td {
+    padding: 9px 16px;
+    text-align: center;
+    border-bottom: 1px solid var(--border);
+    font-family: 'DM Mono', monospace;
+  }
+
+  .truth-table tr:nth-child(even) td { background: var(--cream); }
+  .truth-table .highlight td { background: rgba(200,151,58,0.12); font-weight: 600; }
+
+  /* ── STEP LIST ── */
+  .steps {
+    counter-reset: step;
+    list-style: none;
+    margin: 20px 0;
+  }
+
+  .steps li {
+    counter-increment: step;
+    display: flex;
+    gap: 18px;
+    margin-bottom: 18px;
+    align-items: flex-start;
+  }
+
+  .steps li::before {
+    content: counter(step);
+    background: var(--gold);
+    color: white;
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 13px;
+    font-weight: 600;
+    flex-shrink: 0;
+    margin-top: 2px;
+    font-family: 'DM Mono', monospace;
+  }
+
+  .steps li p { margin: 0; font-size: 15px; }
+
+  /* ── ANALOGY ── */
+  .analogy {
+    display: flex;
+    gap: 20px;
+    align-items: flex-start;
+    background: rgba(74,103,65,0.06);
+    border: 1px solid rgba(74,103,65,0.2);
+    border-radius: 4px;
+    padding: 20px 24px;
+    margin: 20px 0;
+  }
+
+  .analogy .emoji { font-size: 28px; flex-shrink: 0; line-height: 1.4; }
+
+  .analogy p { font-size: 15px; color: #2a3a28; margin: 0; }
+
+  /* ── WARN ── */
+  .warn {
+    display: flex;
+    gap: 16px;
+    background: rgba(184,76,42,0.05);
+    border: 1px solid rgba(184,76,42,0.2);
+    border-radius: 4px;
+    padding: 18px 22px;
+    margin: 18px 0;
+  }
+
+  .warn .icon { font-size: 20px; flex-shrink: 0; }
+  .warn p { font-size: 14.5px; color: #5a2010; margin: 0; }
+
+  /* ── DIVIDER RULE ── */
+  .rule {
+    border: none;
+    border-top: 1px solid var(--border);
+    margin: 32px 0;
+  }
+
+  /* ── TAGS ── */
+  .tag {
+    display: inline-block;
+    background: rgba(200,151,58,0.1);
+    border: 1px solid rgba(200,151,58,0.3);
+    color: var(--gold);
+    font-size: 11px;
+    padding: 3px 10px;
+    border-radius: 2px;
+    font-weight: 500;
+    letter-spacing: 0.5px;
+    margin: 2px;
+    text-transform: uppercase;
+    font-family: 'DM Mono', monospace;
+  }
+
+  /* ── PROGRESS ── */
+  .progress-bar {
+    position: fixed;
+    top: 0; left: 260px;
+    height: 3px;
+    background: var(--gold);
+    z-index: 200;
+    transition: width 0.1s;
+    width: 0%;
+  }
+
+  /* ── BACK TO TOP ── */
+  .back-top {
+    position: fixed;
+    bottom: 32px;
+    right: 32px;
+    background: var(--ink);
+    color: var(--gold);
+    width: 44px; height: 44px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 20px;
+    cursor: pointer;
+    border: 2px solid var(--gold);
+    text-decoration: none;
+    transition: all 0.2s;
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  .back-top.visible { opacity: 1; pointer-events: all; }
+  .back-top:hover { background: var(--gold); color: var(--ink); }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 900px) {
+    .sidebar { display: none; }
+    .main { margin-left: 0; }
+    .hero, .content { padding-left: 24px; padding-right: 24px; }
+    .hero { padding-top: 48px; }
+    .hero-stats { flex-wrap: wrap; gap: 24px; }
+    .progress-bar { left: 0; }
+  }
+
+  /* ── ANIMATIONS ── */
+  .chapter { opacity: 0; transform: translateY(24px); transition: opacity 0.6s ease, transform 0.6s ease; }
+  .chapter.visible { opacity: 1; transform: translateY(0); }
+</style>
+</head>
+<body>
+
+<div class="progress-bar" id="progress"></div>
+<a href="#top" class="back-top" id="backTop">↑</a>
+
+<!-- SIDEBAR -->
+<nav class="sidebar">
+  <div class="sidebar-header">
+    <div class="label">Guide complet</div>
+    <h2>Maths pour l'Éco & Finance</h2>
+  </div>
+  <ul class="nav-list">
+    <li><a href="#logique"><span class="num">01</span> Logique</a></li>
+    <li><a href="#recurrence"><span class="num">02</span> Récurrence</a></li>
+    <li><a href="#topologie"><span class="num">03</span> Topologie</a></li>
+    <li><a href="#matrices"><span class="num">04</span> Matrices</a></li>
+    <li><a href="#limites"><span class="num">05</span> Limites</a></li>
+    <li><a href="#derivees"><span class="num">06</span> Dérivées</a></li>
+    <li><a href="#concavite"><span class="num">07</span> Concavité</a></li>
+    <li><a href="#taylor"><span class="num">08</span> Taylor</a></li>
+    <li><a href="#integrales"><span class="num">09</span> Intégrales</a></li>
+    <li><a href="#probabilites"><span class="num">10</span> Probabilités</a></li>
+    <li><a href="#lognormale"><span class="num">11</span> Loi Log-Normale</a></li>
+    <li><a href="#optim-statique"><span class="num">12</span> Optim. Statique</a></li>
+    <li><a href="#optim-dynamique"><span class="num">13</span> Optim. Dynamique</a></li>
+  </ul>
+  <div class="sidebar-footer">Université de Lausanne · HEC · 2009</div>
+</nav>
+
+<!-- MAIN -->
+<main class="main" id="top">
+
+  <!-- HERO -->
+  <header class="hero">
+    <div class="eyebrow">Préparation M.Sc. · Économie & Finance</div>
+    <h1>Les Mathématiques<br><em>expliquées simplement</em></h1>
+    <p>Un guide complet pour les débutants : chaque concept expliqué de zéro, avec des exemples de la vie quotidienne, des théorèmes clés et des méthodes pas à pas.</p>
+    <div class="hero-stats">
+      <div class="hero-stat"><div class="n">13</div><div class="l">Chapitres</div></div>
+      <div class="hero-stat"><div class="n">∞</div><div class="l">Exemples</div></div>
+      <div class="hero-stat"><div class="n">0</div><div class="l">Prérequis</div></div>
+    </div>
+  </header>
+
+  <div class="content">
+
+    <!-- ══════════════════════════════════════════
+         CH 01 — LOGIQUE
+    ══════════════════════════════════════════ -->
+    <section class="chapter" id="logique">
+      <div class="chapter-header">
+        <div class="chapter-num">EX 01</div>
+        <div class="chapter-title-block">
+          <h2>Logique Mathématique</h2>
+          <div class="subtitle">Propositions · Connecteurs · Tables de vérité · Équivalences</div>
+        </div>
+      </div>
+
+      <div class="section">
+        <h3>C'est quoi une proposition ?</h3>
+        <p>Une <strong>proposition</strong> est une affirmation qui est soit <strong>vraie (V)</strong>, soit <strong>fausse (F)</strong> — jamais les deux, jamais "peut-être".</p>
+        <div class="card-grid">
+          <div class="card sage">
+            <div class="card-title">✅ C'est une proposition</div>
+            <p>"Il fait beau" · "2 + 2 = 5" · "Paris est en France"</p>
+          </div>
+          <div class="card rust">
+            <div class="card-title">❌ Ce n'est pas une proposition</div>
+            <p>"Ferme la porte" · "Quelle heure est-il ?" · "x + 1 = 3" (x inconnu)</p>
+          </div>
+        </div>
+        <p>En maths, on nomme les propositions <strong>p, q, r</strong> pour aller plus vite. Ce sont juste des raccourcis.</p>
+      </div>
+
+      <div class="section">
+        <h3>Les 4 connecteurs logiques</h3>
+        <h4>1. La Négation ¬ (NON)</h4>
+        <p>¬p est l'opposé de p. Si p est vrai, ¬p est faux. C'est tout.</p>
+        <div class="example">
+          <div class="ex-label">Exemple</div>
+          <p>p = "il pleut" → ¬p = "il ne pleut PAS"</p>
+          <p>p = "j'ai faim" → ¬p = "je n'ai PAS faim"</p>
+        </div>
+
+        <h4>2. La Conjonction ∧ (ET)</h4>
+        <p>"p ∧ q" est vrai <strong>seulement si les deux sont vrais</strong> en même temps.</p>
+        <div class="analogy">
+          <div class="emoji">🚪</div>
+          <p>Tu peux sortir si tu as <strong>fini tes devoirs ET rangé ta chambre</strong>. Si l'un des deux manque → tu restes.</p>
+        </div>
+
+        <h4>3. La Disjonction ∨ (OU)</h4>
+        <p>"p ∨ q" est vrai dès qu'<strong>au moins un des deux est vrai</strong>. Les deux vrais à la fois, c'est aussi OK.</p>
+        <div class="example">
+          <div class="ex-label">Exemple</div>
+          <p>"Je prends un café OU un thé" → vrai si tu prends l'un, l'autre, ou les deux.</p>
+          <p>C'est un OU <em>inclusif</em> — contrairement au langage courant qui peut être exclusif.</p>
+        </div>
+
+        <h4>4. L'Implication ⇒ (SI … ALORS)</h4>
+        <p>C'est le plus piégeux. "p ⇒ q" signifie "si p est vrai, alors q est vrai".</p>
+        <div class="warn">
+          <span class="icon">⚠️</span>
+          <p><strong>Le seul cas où l'implication est FAUSSE :</strong> p est vrai mais q est faux. Dans tous les autres cas, elle est vraie — même si p est faux !</p>
+        </div>
+        <div class="analogy">
+          <div class="emoji">👨‍🏫</div>
+          <p>Un prof promet : <em>"Si tu travailles, tu auras un A."</em> La promesse n'est brisée que s'il travaille et n'a pas le A. S'il ne travaille pas, la promesse ne s'applique pas — elle n'est pas brisée.</p>
+        </div>
+        <table class="truth-table">
+          <thead><tr><th>p</th><th>q</th><th>p ⇒ q</th><th>Interprétation</th></tr></thead>
+          <tbody>
+            <tr><td>V</td><td>V</td><td>V</td><td>Travaille + A ✓</td></tr>
+            <tr class="highlight"><td>V</td><td>F</td><td><strong>F</strong></td><td>Travaille + pas de A — promesse brisée ✗</td></tr>
+            <tr><td>F</td><td>V</td><td>V</td><td>Ne travaille pas + A quand même — OK</td></tr>
+            <tr><td>F</td><td>F</td><td>V</td><td>Ne travaille pas + pas de A — OK</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="section">
+        <h3>L'Équivalence Logique</h3>
+        <p>Deux formules sont <strong>logiquement équivalentes</strong> (notées ≡) si elles donnent exactement les mêmes résultats dans toutes les situations possibles.</p>
+        <p>Pour le vérifier, on construit les tables de vérité des deux formules et on compare colonne par colonne. Si elles sont identiques → équivalence.</p>
+
+        <div class="theorem">
+          <div class="thm-label">Théorème fondamental</div>
+          <div class="thm-name">Lois de De Morgan</div>
+          <p>¬(p ∧ q) ≡ (¬p) ∨ (¬q) &nbsp;&nbsp;·&nbsp;&nbsp; ¬(p ∨ q) ≡ (¬p) ∧ (¬q)</p>
+        </div>
+
+        <div class="example">
+          <div class="ex-label">Traduction en français</div>
+          <p><strong>"Je n'ai pas faim ET soif"</strong> ≡ <strong>"Je n'ai pas faim OU je n'ai pas soif"</strong></p>
+          <p>Ça peut sembler bizarre, mais construis la table de vérité — tu verras que c'est identique !</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══════════════════════════════════════════
+         CH 02 — RÉCURRENCE
+    ══════════════════════════════════════════ -->
+    <section class="chapter" id="recurrence">
+      <div class="chapter-header">
+        <div class="chapter-num">EX 02</div>
+        <div class="chapter-title-block">
+          <h2>Raisonnement par Récurrence</h2>
+          <div class="subtitle">Démonstration · Initialisation · Hérédité · Induction</div>
+        </div>
+      </div>
+
+      <div class="section">
+        <h3>L'analogie des dominos</h3>
+        <div class="analogy">
+          <div class="emoji">🀄</div>
+          <p>Imagine une rangée infinie de dominos. Pour être sûr qu'ils <strong>tombent tous</strong>, tu as besoin de deux choses seulement : faire tomber le premier, et vérifier que chaque domino fait tomber le suivant. C'est tout le principe de la récurrence.</p>
+        </div>
+        <p>La récurrence permet de démontrer qu'une formule est vraie pour <strong>tous les entiers n</strong>, même s'il y en a une infinité. On ne peut pas les vérifier un par un — on le prouve en général.</p>
+      </div>
+
+      <div class="section">
+        <h3>La structure de la preuve</h3>
+        <ol class="steps">
+          <li><p><strong>Initialisation :</strong> On vérifie que la propriété est vraie pour n = 1 (ou n = 0). On remplace, on calcule, on constate que les deux côtés sont égaux. C'est le "premier domino qui tombe".</p></li>
+          <li><p><strong>Hypothèse de récurrence :</strong> On suppose — sans le prouver — que la propriété est vraie pour un certain entier n. C'est notre "hypothèse de travail".</p></li>
+          <li><p><strong>Hérédité :</strong> En utilisant l'hypothèse du step 2, on prouve que la propriété est vraie pour n+1. C'est la clé : on a le <em>droit d'utiliser</em> l'hypothèse comme un fait acquis.</p></li>
+          <li><p><strong>Conclusion :</strong> Les trois étapes ensemble prouvent que la propriété est vraie pour tout n ≥ 1.</p></li>
+        </ol>
+      </div>
+
+      <div class="theorem">
+        <div class="thm-label">Théorème utilisé dans l'exercice</div>
+        <div class="thm-name">Somme d'une suite géométrique</div>
+        <p>Pour tout n ∈ ℕ et tout x ≠ 1 :</p>
+        <p style="margin-top:10px; font-family:'DM Mono',monospace; font-size:16px;">1 + x + x² + ... + xⁿ = (1 − xⁿ⁺¹) / (1 − x)</p>
+      </div>
+
+      <div class="section">
+        <h3>Exemple guidé : somme des entiers</h3>
+        <p>Démontrons que <strong>1 + 2 + 3 + ... + n = n(n+1)/2</strong>.</p>
+        <div class="example">
+          <div class="ex-label">Initialisation (n = 1)</div>
+          <p>Gauche : 1. &nbsp; Droite : 1×2/2 = 1. ✅ Égaux.</p>
+        </div>
+        <div class="example">
+          <div class="ex-label">Hérédité</div>
+          <p>On suppose vraie pour n. On veut montrer pour n+1 :</p>
+          <p>1+2+...+n+(n+1) = <strong>[n(n+1)/2]</strong> + (n+1) &nbsp;← hypothèse utilisée ici !</p>
+          <p>= n(n+1)/2 + 2(n+1)/2 = (n+1)(n+2)/2 ✅</p>
+          <p>C'est exactement la formule pour n+1. La preuve est complète.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══════════════════════════════════════════
+         CH 03 — TOPOLOGIE
+    ══════════════════════════════════════════ -->
+    <section class="chapter" id="topologie">
+      <div class="chapter-header">
+        <div class="chapter-num">EX 03</div>
+        <div class="chapter-title-block">
+          <h2>Topologie des Ensembles</h2>
+          <div class="subtitle">Ouvert · Fermé · Borné · Compact · Intérieur · Applications économiques</div>
+        </div>
+      </div>
+
+      <div class="section">
+        <h3>Pourquoi étudier ça ?</h3>
+        <p>En économie, on travaille constamment avec des <strong>ensembles de choix possibles</strong> (budgets, paniers de consommation…). La topologie nous donne le vocabulaire pour décrire leur forme, et surtout pour garantir qu'une solution optimale <em>existe</em>.</p>
+      </div>
+
+      <div class="section">
+        <h3>Ouvert vs Fermé</h3>
+        <div class="analogy">
+          <div class="emoji">⚽</div>
+          <p><strong>Fermé</strong> = terrain de foot <em>avec</em> ses lignes blanches. Les bords font partie du terrain.<br>
+          <strong>Ouvert</strong> = terrain de foot <em>sans</em> ses lignes. Les bords sont "juste dehors".</p>
+        </div>
+        <div class="card-grid">
+          <div class="card gold">
+            <div class="card-title">Ensemble fermé [a, b]</div>
+            <p>Contient ses deux extrémités. Les crochets droits [ ] signifient "inclus". Ex : [0, 1] contient 0 et 1.</p>
+          </div>
+          <div class="card slate">
+            <div class="card-title">Ensemble ouvert (a, b)</div>
+            <p>N'inclut pas ses extrémités. Les parenthèses ( ) signifient "exclu". Ex : (0, 1) ne contient ni 0 ni 1.</p>
+          </div>
+          <div class="card rust">
+            <div class="card-title">Ni ouvert ni fermé</div>
+            <p>Ex : [0, 1). Inclut 0 mais pas 1. Attention : un ensemble peut être aucun des deux !</p>
+          </div>
+        </div>
+        <p>En dimension 2 (le plan ℝ²), c'est la même idée : une frontière est soit incluse (fermé), soit exclue (ouvert).</p>
+      </div>
+
+      <div class="section">
+        <h3>Borné</h3>
+        <p>Un ensemble est <strong>borné</strong> si on peut l'enfermer dans une boîte de taille finie.</p>
+        <div class="card-grid">
+          <div class="card sage">
+            <div class="card-title">✅ Borné</div>
+            <p>La salle de classe · Le carré [0,1]×[0,1] · Tout ensemble fini</p>
+          </div>
+          <div class="card rust">
+            <div class="card-title">❌ Non borné</div>
+            <p>La droite réelle ℝ · L'ensemble {(x,y) : x > 0} (demi-plan infini)</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="section">
+        <h3>L'intérieur d'un ensemble</h3>
+        <p>Le point x est dans l'<strong>intérieur</strong> de C si on peut tracer un petit cercle autour de lui entièrement contenu dans C — autrement dit, on peut "bouger un peu dans toutes les directions" sans sortir.</p>
+        <div class="example">
+          <div class="ex-label">Exemple</div>
+          <p>Pour C = [0, 1] : l'intérieur est (0, 1). Les points 0 et 1 ne sont pas dans l'intérieur — on ne peut pas faire un pas vers l'extérieur sans sortir.</p>
+          <p>Pour C = {(x,y) : x > x₀, y > y₀} : l'intérieur est l'ensemble lui-même, car les inégalités sont strictes (>).</p>
+        </div>
+      </div>
+
+      <div class="theorem">
+        <div class="thm-label">Théorème central</div>
+        <div class="thm-name">Théorème de Weierstrass (existence du maximum)</div>
+        <p>Si f est une fonction <strong>continue</strong> et que son domaine D est <strong>compact</strong> (fermé + borné), alors f atteint son maximum et son minimum sur D.</p>
+      </div>
+
+      <div class="analogy">
+        <div class="emoji">🏔️</div>
+        <p>Si tu cherches le point le plus haut d'une montagne <em>finie et bien délimitée</em>, ce point existe forcément. Weierstrass dit la même chose pour n'importe quelle fonction continue sur un compact.</p>
+      </div>
+    </section>
+
+    <!-- ══════════════════════════════════════════
+         CH 04 — MATRICES
+    ══════════════════════════════════════════ -->
+    <section class="chapter" id="matrices">
+      <div class="chapter-header">
+        <div class="chapter-num">EX 04</div>
+        <div class="chapter-title-block">
+          <h2>Algèbre Matricielle</h2>
+          <div class="subtitle">Déterminant · Inversibilité · Inverse · Systèmes linéaires</div>
+        </div>
+      </div>
+
+      <div class="section">
+        <h3>C'est quoi une matrice ?</h3>
+        <p>Une matrice, c'est un <strong>tableau de nombres</strong>. Elle permet d'écrire et de résoudre plusieurs équations à la fois de façon organisée.</p>
+        <div class="example">
+          <div class="ex-label">Contexte de l'exercice</div>
+          <p>Tu veux répartir un portefeuille entre 3 actifs (obligations, actions, immobilier) pour atteindre un certain rendement dans 3 scénarios. Ça donne 3 équations à 3 inconnues → un système matriciel Aθ = b.</p>
+        </div>
+        <div class="formula">A · θ = b &nbsp;&nbsp;⟺&nbsp;&nbsp; θ = A⁻¹ · b</div>
+      </div>
+
+      <div class="section">
+        <h3>Le Déterminant</h3>
+        <p>Le déterminant est <strong>un seul nombre</strong> calculé à partir d'une matrice carrée. Il répond à la question cruciale : <em>le système a-t-il une solution unique ?</em></p>
+        <div class="analogy">
+          <div class="emoji">📐</div>
+          <p>Géométriquement, le déterminant mesure de combien la transformation matricielle <em>change les volumes</em>. Si |A| = 2, la transformation double les volumes. Si |A| = 0, elle écrase l'espace — on perd de l'information, impossible de revenir en arrière.</p>
+        </div>
+        <p>Pour une matrice 2×2 :</p>
+        <div class="formula">|A| = |a b; c d| = a·d − b·c</div>
+        <p>Pour une matrice 3×3, on développe selon la première ligne :</p>
+        <div class="formula">|A| = a₁₁·(a₂₂a₃₃ − a₂₃a₃₂) − a₁₂·(a₂₁a₃₃ − a₂₃a₃₁) + a₁₃·(a₂₁a₃₂ − a₂₂a₃₁)</div>
+      </div>
+
+      <div class="theorem">
+        <div class="thm-label">Théorème d'inversibilité</div>
+        <div class="thm-name">Condition nécessaire et suffisante</div>
+        <p>Une matrice carrée A est inversible <strong>si et seulement si</strong> son déterminant est non nul : |A| ≠ 0. Dans ce cas, le système Aθ = b a une solution unique pour tout b.</p>
+      </div>
+
+      <div class="section">
+        <h3>Calculer l'inverse</h3>
+        <div class="warn">
+          <span class="icon">💡</span>
+          <p>L'inverse de A (notée A⁻¹) est l'équivalent de "diviser par A". Comme on ne peut pas diviser par zéro, on ne peut pas inverser une matrice avec |A| = 0.</p>
+        </div>
+        <p>La formule générale utilise la <strong>matrice des cofacteurs</strong> :</p>
+        <div class="formula">A⁻¹ = (1 / |A|) · adj(A)</div>
+        <p>Le cofacteur Cᵢⱼ est : <strong>(−1)^(i+j) × det(sous-matrice sans ligne i et colonne j)</strong>. La matrice adjointe adj(A) est la transposée de la matrice des cofacteurs.</p>
+        <ol class="steps">
+          <li><p>Calculer le déterminant |A|</p></li>
+          <li><p>Calculer les 9 cofacteurs Cᵢⱼ</p></li>
+          <li><p>Former la matrice des cofacteurs, la transposer → adj(A)</p></li>
+          <li><p>Diviser par |A| → A⁻¹</p></li>
+          <li><p>Solution : θ = A⁻¹ · b</p></li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- ══════════════════════════════════════════
+         CH 05 — LIMITES
+    ══════════════════════════════════════════ -->
+    <section class="chapter" id="limites">
+      <div class="chapter-header">
+        <div class="chapter-num">EX 05</div>
+        <div class="chapter-title-block">
+          <h2>Limites de Fonctions</h2>
+          <div class="subtitle">Définition · Formes indéterminées · Gendarmes · Équivalents</div>
+        </div>
+      </div>
+
+      <div class="section">
+        <h3>L'idée intuitive</h3>
+        <div class="analogy">
+          <div class="emoji">🚗</div>
+          <p>Tu roules vers un panneau stop à 200m. La <strong>limite</strong>, c'est la position du panneau — la valeur dont tu t'approches. Peu importe si tu t'arrêtes exactement dessus ou juste avant. Ce qui compte, c'est la valeur vers laquelle tu tends.</p>
+        </div>
+        <p>Formellement : lim_{x→a} f(x) = L signifie que f(x) peut être rendu <em>aussi proche de L que l'on veut</em>, à condition que x soit suffisamment proche de a.</p>
+      </div>
+
+      <div class="section">
+        <h3>Les formes indéterminées</h3>
+        <p>Quand x → 0, on rencontre parfois des expressions comme <strong>0/0</strong> ou <strong>0·∞</strong>. Ces formes ne veulent rien dire en soi — le résultat dépend du contexte. Il faut des astuces.</p>
+        <div class="card-grid">
+          <div class="card rust">
+            <div class="card-title">Formes indéterminées classiques</div>
+            <p>0/0 · ∞/∞ · 0·∞ · ∞−∞ · 0⁰ · 1^∞</p>
+          </div>
+          <div class="card sage">
+            <div class="card-title">Astuces courantes</div>
+            <p>Théorème des gendarmes · Règle de L'Hôpital · Équivalents · Factorisation</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="theorem">
+        <div class="thm-label">Théorème des gendarmes</div>
+        <div class="thm-name">Squeeze Theorem</div>
+        <p>Si g(x) ≤ f(x) ≤ h(x) au voisinage de a, et si lim g(x) = lim h(x) = L, alors lim f(x) = L également.</p>
+      </div>
+
+      <div class="analogy">
+        <div class="emoji">🎈</div>
+        <p>Imagine un ballon coincé entre tes deux mains. Si tu rapproches les deux mains du même point, le ballon va forcément vers ce point aussi — même s'il oscille dans tous les sens.</p>
+      </div>
+
+      <div class="section">
+        <h3>Équivalents fondamentaux (à connaître par cœur)</h3>
+        <div class="formula">lim_{x→0} sin(x)/x = 1 &nbsp;·&nbsp; lim_{x→0} (1−cos x)/x² = 1/2 &nbsp;·&nbsp; lim_{x→0} eˣ−1/x = 1</div>
+        <div class="example">
+          <div class="ex-label">Pourquoi sin(x)/x → 1 ?</div>
+          <p>Sur un cercle de rayon 1, quand l'angle θ est très petit, l'arc (= θ) et sin(θ) ont presque la même longueur. Leur rapport tend vers 1.</p>
+          <p>Conséquence pratique : pour x très petit, on peut remplacer sin(x) par x dans les calculs → sin(x) ≈ x.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══════════════════════════════════════════
+         CH 06 — DÉRIVÉES
+    ══════════════════════════════════════════ -->
+    <section class="chapter" id="derivees">
+      <div class="chapter-header">
+        <div class="chapter-num">EX 06</div>
+        <div class="chapter-title-block">
+          <h2>Calcul Différentiel</h2>
+          <div class="subtitle">Dérivées · Règle de la chaîne · Log implicite · Applications</div>
+        </div>
+      </div>
+
+      <div class="section">
+        <h3>C'est quoi une dérivée ?</h3>
+        <p>La dérivée f'(x) mesure le <strong>taux de variation instantané</strong> de f au point x. Visuellement, c'est la <strong>pente de la tangente</strong> à la courbe en ce point.</p>
+        <div class="card-grid">
+          <div class="card gold">
+            <div class="card-title">Pente > 0</div>
+            <p>La fonction monte → f'(x) > 0</p>
+          </div>
+          <div class="card rust">
+            <div class="card-title">Pente < 0</div>
+            <p>La fonction descend → f'(x) < 0</p>
+          </div>
+          <div class="card sage">
+            <div class="card-title">Pente = 0</div>
+            <p>Maximum, minimum ou point d'inflexion → f'(x) = 0</p>
+          </div>
+        </div>
+        <div class="analogy">
+          <div class="emoji">🚘</div>
+          <p>Position d'une voiture f(t) → dérivée = sa <strong>vitesse</strong> f'(t). Vitesse → dérivée = son <strong>accélération</strong> f''(t). Profit d'une entreprise → dérivée = gain <strong>marginal</strong> (combien on gagne en produisant une unité de plus).</p>
+        </div>
+      </div>
+
+      <div class="section">
+        <h3>Dérivées fondamentales</h3>
+        <table class="truth-table">
+          <thead><tr><th>Fonction f(x)</th><th>Dérivée f'(x)</th><th>Exemple</th></tr></thead>
+          <tbody>
+            <tr><td>xⁿ</td><td>n·xⁿ⁻¹</td><td>x³ → 3x²</td></tr>
+            <tr><td>ln(x)</td><td>1/x</td><td>ln(x) → 1/x</td></tr>
+            <tr><td>eˣ</td><td>eˣ</td><td>e²ˣ → 2e²ˣ</td></tr>
+            <tr><td>sin(x)</td><td>cos(x)</td><td>sin(2x) → 2cos(2x)</td></tr>
+            <tr><td>√x</td><td>1/(2√x)</td><td>√(3x) → 3/(2√(3x))</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="section">
+        <h3>La Règle de la Chaîne</h3>
+        <p>Pour les fonctions <strong>composées</strong> f(g(x)) (une fonction dans une autre) :</p>
+        <div class="formula">[f(g(x))]' = f'(g(x)) · g'(x)</div>
+        <div class="example">
+          <div class="ex-label">Exemple pas à pas</div>
+          <p>y = ln(x + √(1 + x²))</p>
+          <p>On pose u = x + √(1 + x²), donc y = ln(u).</p>
+          <p>Dérivée de ln(u) = 1/u. Dérivée de u = 1 + x/√(1+x²).</p>
+          <p>Résultat : y' = [1 + x/√(1+x²)] / [x + √(1+x²)] = 1/√(1+x²)</p>
+        </div>
+      </div>
+
+      <div class="section">
+        <h3>L'astuce du Logarithme Implicite</h3>
+        <p>Pour des fonctions du type <strong>produits et quotients sous racine</strong>, dériver directement est cauchemardesque. L'astuce : prendre le log des deux côtés.</p>
+        <ol class="steps">
+          <li><p>Poser y = f(x)</p></li>
+          <li><p>Prendre ln des deux côtés : ln(y) = ln(f(x))</p></li>
+          <li><p>Simplifier avec ln(ab) = ln a + ln b et ln(a/b) = ln a − ln b</p></li>
+          <li><p>Dériver des deux côtés : y'/y = [...]</p></li>
+          <li><p>Multiplier par y pour isoler y'</p></li>
+        </ol>
+        <div class="example">
+          <div class="ex-label">Pourquoi ça marche ?</div>
+          <p>Le logarithme transforme les <strong>produits en sommes</strong> et les <strong>puissances en facteurs</strong> — ce sont des opérations bien plus simples à dériver !</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══════════════════════════════════════════
+         CH 07 — CONCAVITÉ
+    ══════════════════════════════════════════ -->
+    <section class="chapter" id="concavite">
+      <div class="chapter-header">
+        <div class="chapter-num">EX 07</div>
+        <div class="chapter-title-block">
+          <h2>Concavité et Convexité</h2>
+          <div class="subtitle">Convexe · Concave · Quasi-concave · Pseudo-concave · Utilité</div>
+        </div>
+      </div>
+
+      <div class="section">
+        <h3>L'image fondamentale</h3>
+        <div class="card-grid">
+          <div class="card gold">
+            <div class="card-title">🥣 Convexe (bol à l'endroit)</div>
+            <p>La courbe "sourit". La corde entre deux points est <em>au-dessus</em> de la courbe. f''(x) > 0. Exemple : x², eˣ</p>
+          </div>
+          <div class="card slate">
+            <div class="card-title">🔔 Concave (bol renversé)</div>
+            <p>La courbe "pleure". La corde est <em>en dessous</em>. f''(x) < 0. Exemple : √x, ln(x), −x²</p>
+          </div>
+        </div>
+        <div class="analogy">
+          <div class="emoji">💰</div>
+          <p><strong>Pourquoi c'est fondamental en économie ?</strong> La concavité de l'utilité explique l'aversion au risque. Gagner 100€ de plus quand tu es riche apporte moins de satisfaction que gagner 100€ quand tu es pauvre → utilité marginale décroissante → fonction d'utilité concave.</p>
+        </div>
+      </div>
+
+      <div class="section">
+        <h3>Comment le détecter ?</h3>
+        <p>On calcule la <strong>dérivée seconde</strong> f''(x) (la dérivée de la dérivée) :</p>
+        <table class="truth-table">
+          <thead><tr><th>Condition</th><th>Type</th><th>Exemple</th></tr></thead>
+          <tbody>
+            <tr><td>f''(x) > 0 partout</td><td>Strictement convexe</td><td>x²</td></tr>
+            <tr><td>f''(x) ≥ 0 partout</td><td>Convexe</td><td>x² ou ax+b (droite)</td></tr>
+            <tr><td>f''(x) < 0 partout</td><td>Strictement concave</td><td>ln(x), √x</td></tr>
+            <tr><td>f''(x) ≤ 0 partout</td><td>Concave</td><td>−x² ou toute droite</td></tr>
+            <tr><td>f'' change de signe</td><td>Ni l'un ni l'autre</td><td>x³</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="section">
+        <h3>La hiérarchie des concavités</h3>
+        <div class="formula">Strictement concave ⊂ Concave ⊂ Pseudo-concave ⊂ Quasi-concave</div>
+        <p>Chaque niveau est <em>plus faible</em> que le précédent. Tout ce qui est strictement concave est aussi concave, pseudo-concave et quasi-concave.</p>
+
+        <h4>Quasi-concavité (la plus utilisée en économie)</h4>
+        <p>f est quasi-concave si les <strong>ensembles de niveau supérieur</strong> {x : f(x) ≥ c} sont convexes pour tout c.</p>
+        <div class="analogy">
+          <div class="emoji">🗺️</div>
+          <p>Imagine une carte topographique. La quasi-concavité dit que si tu traces une courbe de niveau (par ex. "altitude ≥ 500m"), la zone délimitée est d'une seule pièce et sans "creux" — une forme convexe. Une fonction peut avoir des "bosses et des creux" et rester quasi-concave !</p>
+        </div>
+
+        <h4>Pseudo-concavité</h4>
+        <p>Notion intermédiaire. f est pseudo-concave si : là où le gradient est nul, c'est un maximum <em>global</em>. Très utile pour l'optimisation : les conditions du premier ordre (f' = 0) sont alors suffisantes.</p>
+
+        <div class="theorem">
+          <div class="thm-label">Résultat important</div>
+          <div class="thm-name">Quasi-concavité et optimisation</div>
+          <p>Pour une fonction quasi-concave, tout maximum local est aussi un maximum global. C'est pourquoi les fonctions d'utilité sont supposées quasi-concaves en microéconomie.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══════════════════════════════════════════
+         CH 08 — TAYLOR
+    ══════════════════════════════════════════ -->
+    <section class="chapter" id="taylor">
+      <div class="chapter-header">
+        <div class="chapter-num">EX 08</div>
+        <div class="chapter-title-block">
+          <h2>Approximation de Taylor</h2>
+          <div class="subtitle">Développement · Polynômes · Erreur d'approximation · Applications</div>
+        </div>
+      </div>
+
+      <div class="section">
+        <h3>L'idée centrale</h3>
+        <div class="analogy">
+          <div class="emoji">🗺️</div>
+          <p>Une carte plate de ta ville est une <strong>approximation d'ordre 1</strong> de la Terre (une sphère). Elle est utile pour se repérer dans une rue, mais fausse pour un voyage intercontinental. Plus on zoom, plus la carte plate est précise. Taylor fait la même chose avec les fonctions : on les remplace par des polynômes, de plus en plus précis.</p>
+        </div>
+        <p>Toute fonction "raisonnable" peut être approximée par un polynôme au voisinage d'un point. Plus on prend de termes, plus l'approximation est précise.</p>
+      </div>
+
+      <div class="theorem">
+        <div class="thm-label">Théorème de Taylor</div>
+        <div class="thm-name">Développement à l'ordre n au voisinage de a</div>
+        <p>f(x) = f(a) + f'(a)(x−a) + f''(a)/2! · (x−a)² + f'''(a)/3! · (x−a)³ + ... + O((x−a)^(n+1))</p>
+      </div>
+
+      <div class="section">
+        <h3>Les ordres expliqués</h3>
+        <div class="card-grid">
+          <div class="card gold">
+            <div class="card-title">Ordre 1 : la tangente</div>
+            <p>f(x) ≈ f(a) + f'(a)(x−a). C'est juste la droite tangente. Utile très près de a.</p>
+          </div>
+          <div class="card slate">
+            <div class="card-title">Ordre 2 : la parabole</div>
+            <p>On ajoute f''(a)/2 · (x−a)². Capture la courbure. Bien meilleur.</p>
+          </div>
+          <div class="card sage">
+            <div class="card-title">Ordre 3 et plus</div>
+            <p>Chaque terme supplémentaire capture une propriété de plus de la fonction. Erreur ∝ (x−a)^(n+1).</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="section">
+        <h3>L'erreur d'approximation</h3>
+        <p>Si on s'arrête à l'ordre n, l'erreur est en <strong>O((x−a)^(n+1))</strong>. Cette notation signifie que l'erreur est "de l'ordre de" (x−a)^(n+1).</p>
+        <div class="example">
+          <div class="ex-label">Exemple concret</div>
+          <p>Si x = 1.1 et a = 1, alors x−a = 0.1.</p>
+          <p>Erreur ordre 3 ≈ (0.1)⁴ = 0.0001 → très petite !</p>
+          <p>Erreur ordre 1 ≈ (0.1)² = 0.01 → 100 fois plus grande.</p>
+          <p>Chaque ordre supplémentaire divise l'erreur par un facteur de 10 ici.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══════════════════════════════════════════
+         CH 09 — INTÉGRALES
+    ══════════════════════════════════════════ -->
+    <section class="chapter" id="integrales">
+      <div class="chapter-header">
+        <div class="chapter-num">EX 09</div>
+        <div class="chapter-title-block">
+          <h2>Calcul Intégral</h2>
+          <div class="subtitle">Primitive · Substitution · Intégration par parties · Intégrales définies</div>
+        </div>
+      </div>
+
+      <div class="section">
+        <h3>L'idée fondamentale</h3>
+        <div class="analogy">
+          <div class="emoji">📏</div>
+          <p>L'intégrale de f entre a et b = l'<strong>aire sous la courbe</strong> de f, entre x=a et x=b. Si f est la vitesse d'une voiture, l'intégrale = la distance parcourue. L'intégrale est l'opération <em>inverse</em> de la dérivée.</p>
+        </div>
+
+        <div class="theorem">
+          <div class="thm-label">Théorème fondamental du calcul</div>
+          <div class="thm-name">Lien dérivée–intégrale</div>
+          <p>Si F est une primitive de f (c'est-à-dire F' = f), alors : ∫ₐᵇ f(x) dx = F(b) − F(a)</p>
+        </div>
+      </div>
+
+      <div class="section">
+        <h3>Technique 1 : La Substitution</h3>
+        <p>On remplace une expression compliquée par une variable simple u. C'est comme convertir des miles en km pour simplifier un calcul.</p>
+        <ol class="steps">
+          <li><p>Repérer une expression "gênante" (souvent sous une racine ou dans le dénominateur)</p></li>
+          <li><p>Poser u = cette expression</p></li>
+          <li><p>Calculer du = (dérivée de u) dx → dx = du / (dérivée de u)</p></li>
+          <li><p>Réécrire l'intégrale entièrement en u → forme plus simple</p></li>
+          <li><p>Intégrer en u, puis revenir à x en substituant</p></li>
+        </ol>
+        <div class="example">
+          <div class="ex-label">Astuce pour l'exercice 9(a)</div>
+          <p>Pour ∫ dx / (1 + ³√(x−1)), essaie la substitution u = ³√(x−1), donc x = u³ + 1, dx = 3u² du. L'intégrale devient ∫ 3u²/(1+u) du — bien plus gérable !</p>
+        </div>
+      </div>
+
+      <div class="section">
+        <h3>Technique 2 : Intégration par Parties</h3>
+        <p>Pour des intégrales du type "un truc × un autre truc" — surtout eˣ ou xⁿ multiplié par quelque chose.</p>
+        <div class="formula">∫ u dv = u·v − ∫ v du</div>
+        <p>Cette formule vient de la règle de dérivation d'un produit (uv)' = u'v + uv', réarrangée.</p>
+        <div class="example">
+          <div class="ex-label">Règle LIATE — comment choisir u</div>
+          <p>Priorité pour choisir u (ce qu'on va dériver) :</p>
+          <p><strong>L</strong>ogarithme · <strong>I</strong>nverse trig · <strong>A</strong>lgébrique (xⁿ) · <strong>T</strong>rigonométrique · <strong>E</strong>xponentielle</p>
+          <p>Le premier de cette liste dans l'intégrande devient u. Le reste devient dv.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══════════════════════════════════════════
+         CH 10 — PROBABILITÉS
+    ══════════════════════════════════════════ -->
+    <section class="chapter" id="probabilites">
+      <div class="chapter-header">
+        <div class="chapter-num">EX 10</div>
+        <div class="chapter-title-block">
+          <h2>Probabilités</h2>
+          <div class="subtitle">Événements · Union · Intersection · Complémentaire · Venn</div>
+        </div>
+      </div>
+
+      <div class="section">
+        <h3>Les bases</h3>
+        <p>Une probabilité est un nombre entre 0 et 1 mesurant la "chance" qu'un événement se produise. P = 0 : impossible. P = 1 : certain. P = 0.3 : 30% de chances.</p>
+        <div class="card-grid">
+          <div class="card gold">
+            <div class="card-title">P(A ∪ B) — A ou B</div>
+            <p>P(A) + P(B) − P(A ∩ B). On soustrait l'intersection car elle est comptée deux fois.</p>
+          </div>
+          <div class="card slate">
+            <div class="card-title">P(A ∩ B) — A et B</div>
+            <p>Probabilité que les deux se réalisent en même temps.</p>
+          </div>
+          <div class="card sage">
+            <div class="card-title">P(Aᶜ) — Non A</div>
+            <p>P(Aᶜ) = 1 − P(A). La probabilité que A ne se réalise pas.</p>
+          </div>
+          <div class="card rust">
+            <div class="card-title">Indépendance</div>
+            <p>A et B indépendants ⟺ P(A ∩ B) = P(A) × P(B).</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="theorem">
+        <div class="thm-label">Formule fondamentale</div>
+        <div class="thm-name">Formule d'inclusion-exclusion</div>
+        <p>P(A ∪ B) = P(A) + P(B) − P(A ∩ B)</p>
+      </div>
+
+      <div class="section">
+        <h3>Stratégie pour résoudre l'exercice 10</h3>
+        <ol class="steps">
+          <li><p><strong>Dessiner un diagramme de Venn</strong> : deux cercles qui se chevauchent, un pour John (obtient B), un pour Mary (obtient B).</p></li>
+          <li><p><strong>Traduire chaque phrase</strong> : "au moins un obtient B" = P(J∪M). "ni l'un ni l'autre n'a A mais au moins un a B" = événement intermédiaire.</p></li>
+          <li><p><strong>Remplir les zones</strong> du diagramme une par une avec les probabilités données.</p></li>
+          <li><p><strong>Utiliser les complémentaires</strong> : "ni A ni C" = obtient exactement B.</p></li>
+        </ol>
+        <div class="warn">
+          <span class="icon">💡</span>
+          <p><strong>Astuce clé :</strong> "au moins un" est souvent plus facile à calculer avec le complémentaire : P(au moins un) = 1 − P(aucun).</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══════════════════════════════════════════
+         CH 11 — LOG-NORMALE
+    ══════════════════════════════════════════ -->
+    <section class="chapter" id="lognormale">
+      <div class="chapter-header">
+        <div class="chapter-num">EX 11</div>
+        <div class="chapter-title-block">
+          <h2>Loi Log-Normale</h2>
+          <div class="subtitle">Densité · Changement de variable · Espérance · Variance · Finance</div>
+        </div>
+      </div>
+
+      <div class="section">
+        <h3>Rappel : la loi normale</h3>
+        <p>La loi normale N(μ, σ²) est la célèbre <strong>courbe en cloche</strong>. μ = centre de la cloche, σ² = largeur. Elle peut prendre n'importe quelle valeur réelle, positive ou négative.</p>
+        <div class="formula">f_Y(y) = (1 / σ√(2π)) · exp(−(y−μ)² / 2σ²)</div>
+      </div>
+
+      <div class="section">
+        <h3>Pourquoi la loi log-normale en finance ?</h3>
+        <div class="analogy">
+          <div class="emoji">📈</div>
+          <p>Un prix d'action ne peut jamais être négatif (une action ne vaut pas −50€). La loi normale peut donner des valeurs négatives → problème ! Solution : on modélise <strong>ln(X)</strong> comme une loi normale. Comme ln(X) peut être négatif mais X = e^(ln X) est toujours positif → ça marche !</p>
+        </div>
+      </div>
+
+      <div class="section">
+        <h3>Trouver la densité par changement de variable</h3>
+        <p>Si Y = ln(X) ~ N(μ, σ²), comment trouver la densité de X ?</p>
+
+        <div class="theorem">
+          <div class="thm-label">Théorème de changement de variable</div>
+          <div class="thm-name">Transformation de densité</div>
+          <p>Si Y = g(X) et qu'on connaît f_Y, alors : f_X(x) = f_Y(g(x)) · |g'(x)|</p>
+          <p>Ici g(X) = ln(X), donc g'(X) = 1/X.</p>
+        </div>
+
+        <p>Résultat : la densité de la loi log-normale est :</p>
+        <div class="formula">f_X(x) = (1 / xσ√(2π)) · exp(−(ln x − μ)² / 2σ²) &nbsp;pour x > 0</div>
+      </div>
+
+      <div class="section">
+        <h3>Calculer l'espérance et la variance</h3>
+        <p>On utilise la <strong>fonction génératrice des moments (FGM)</strong> de la loi normale :</p>
+
+        <div class="theorem">
+          <div class="thm-label">Propriété clé</div>
+          <div class="thm-name">FGM de la loi normale</div>
+          <p>Pour Y ~ N(μ, σ²) : E[e^(sY)] = exp(μs + σ²s²/2) pour tout s réel.</p>
+        </div>
+
+        <p>Comme X = e^Y :</p>
+        <div class="formula">E[X] = E[e^Y] → poser s=1 → E[X] = e^(μ + σ²/2)</div>
+        <div class="formula">E[X²] = E[e^(2Y)] → poser s=2 → E[X²] = e^(2μ + 2σ²)</div>
+        <div class="formula">Var(X) = E[X²] − (E[X])² = e^(2μ+σ²) · (e^(σ²) − 1)</div>
+      </div>
+    </section>
+
+    <!-- ══════════════════════════════════════════
+         CH 12 — OPTIM STATIQUE
+    ══════════════════════════════════════════ -->
+    <section class="chapter" id="optim-statique">
+      <div class="chapter-header">
+        <div class="chapter-num">EX 12</div>
+        <div class="chapter-title-block">
+          <h2>Optimisation Statique</h2>
+          <div class="subtitle">Lagrange · Kuhn-Tucker · Qualifications des contraintes · Compacité</div>
+        </div>
+      </div>
+
+      <div class="section">
+        <h3>Le problème fondamental</h3>
+        <p>On veut <strong>maximiser une fonction f</strong> sur un domaine D défini par des contraintes. En économie : maximiser l'utilité sous contrainte de budget, ou maximiser le profit sous contrainte de ressources.</p>
+        <div class="analogy">
+          <div class="emoji">🛒</div>
+          <p>Tu veux acheter le maximum de bonheur avec 100€. Ton "bonheur" = f(x, y). Ta contrainte = prix_x · x + prix_y · y ≤ 100. Le Lagrange te dit comment équilibrer tes achats à l'optimum.</p>
+        </div>
+      </div>
+
+      <div class="section">
+        <h3>Le Multiplicateur de Lagrange (contrainte d'égalité)</h3>
+        <p>Pour max f(x,y) sous g(x,y) = 0, on forme le <strong>Lagrangien</strong> :</p>
+        <div class="formula">𝓛(x, y, λ) = f(x,y) − λ · g(x,y)</div>
+        <p>On cherche alors les points où <strong>toutes les dérivées partielles sont nulles</strong> :</p>
+        <div class="formula">∂𝓛/∂x = 0 &nbsp;·&nbsp; ∂𝓛/∂y = 0 &nbsp;·&nbsp; ∂𝓛/∂λ = 0</div>
+
+        <div class="theorem">
+          <div class="thm-label">Interprétation du multiplicateur</div>
+          <div class="thm-name">Sens économique de λ</div>
+          <p>λ mesure le gain marginal obtenu en "détendant" la contrainte d'une unité. Si λ = 5 sur une contrainte de budget, détendre le budget de 1€ augmente l'utilité de 5 unités.</p>
+        </div>
+      </div>
+
+      <div class="section">
+        <h3>Les conditions de Kuhn-Tucker (contraintes d'inégalité)</h3>
+        <p>Quand la contrainte est g(x) ≤ 0, deux cas peuvent arriver :</p>
+        <div class="card-grid">
+          <div class="card gold">
+            <div class="card-title">Contrainte inactive g(x) < 0</div>
+            <p>L'optimum est "à l'intérieur". La contrainte ne gêne pas → λ = 0. On l'ignore.</p>
+          </div>
+          <div class="card rust">
+            <div class="card-title">Contrainte active g(x) = 0</div>
+            <p>L'optimum est "sur le bord". La contrainte joue un rôle → λ > 0.</p>
+          </div>
+        </div>
+        <p>Les <strong>conditions KKT</strong> (Karush-Kuhn-Tucker) capturent les deux cas :</p>
+        <div class="formula">∇f = λ∇g &nbsp;·&nbsp; g(x) ≤ 0 &nbsp;·&nbsp; λ ≥ 0 &nbsp;·&nbsp; λ·g(x) = 0</div>
+        <p>La dernière condition <strong>λ·g(x) = 0</strong> est la "complémentarité" : soit la contrainte est active (g=0), soit le multiplicateur est nul (λ=0) — les deux ne peuvent pas être non nuls en même temps.</p>
+
+        <div class="theorem">
+          <div class="thm-label">Qualification des contraintes (CQ)</div>
+          <div class="thm-name">Condition pour que KKT soit valide</div>
+          <p>Les conditions KKT sont nécessaires à un optimum <em>uniquement si</em> une qualification des contraintes est satisfaite au point optimal. La plus simple : les gradients des contraintes actives sont linéairement indépendants.</p>
+        </div>
+      </div>
+
+      <div class="section">
+        <h3>Existence du maximum — Théorème de Weierstrass</h3>
+        <p>Avant de chercher le maximum, il faut être sûr qu'il existe ! On vérifie :</p>
+        <ol class="steps">
+          <li><p>f est <strong>continue</strong> sur D</p></li>
+          <li><p>D est <strong>fermé</strong> (défini par des ≤, pas des <)</p></li>
+          <li><p>D est <strong>borné</strong> (contenu dans une boule finie)</p></li>
+          <li><p>Si ✅ les trois → le maximum existe par Weierstrass.</p></li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- ══════════════════════════════════════════
+         CH 13 — OPTIM DYNAMIQUE
+    ══════════════════════════════════════════ -->
+    <section class="chapter" id="optim-dynamique">
+      <div class="chapter-header">
+        <div class="chapter-num">EX 13</div>
+        <div class="chapter-title-block">
+          <h2>Optimisation Dynamique</h2>
+          <div class="subtitle">Programmation dynamique · Équation de Bellman · Horizon fini et infini</div>
+        </div>
+      </div>
+
+      <div class="section">
+        <h3>Le problème du gâteau</h3>
+        <div class="analogy">
+          <div class="emoji">🎂</div>
+          <p>Tu as un gâteau de taille W₁. Chaque jour tu manges une part cₜ. Si tu manges beaucoup aujourd'hui → il en reste moins demain. Tu veux être le plus heureux possible <em>sur toute ta vie</em>. Comment répartir tes parts ?</p>
+        </div>
+        <p>Formellement : maximiser Σ β^(t−1) · u(cₜ) sous la contrainte Wₜ₊₁ = Wₜ − cₜ, avec u(c) = ln(c).</p>
+        <p>Le paramètre <strong>β ∈ [0,1]</strong> est le <em>facteur d'actualisation</em> : il dit combien tu valorises le futur. β=1 → futur aussi important que présent. β=0 → tu ne te soucies que d'aujourd'hui.</p>
+      </div>
+
+      <div class="section">
+        <h3>Le Principe de Bellman</h3>
+        <div class="theorem">
+          <div class="thm-label">Principe d'optimalité de Bellman</div>
+          <div class="thm-name">Décomposition récursive</div>
+          <p>"La décision optimale aujourd'hui + la stratégie optimale pour tout le reste = la stratégie optimale globale."</p>
+        </div>
+        <p>On définit la <strong>fonction valeur</strong> Vₜ(W) = utilité maximale atteignable à partir de la période t avec un gâteau de taille W.</p>
+        <div class="formula">Vₜ(Wₜ) = max_{0 ≤ cₜ ≤ Wₜ} [ u(cₜ) + β · Vₜ₊₁(Wₜ − cₜ) ]</div>
+        <p>C'est l'<strong>équation de Bellman</strong>. Elle dit : le bonheur total optimal = le meilleur choix entre "manger maintenant" et "garder pour plus tard".</p>
+      </div>
+
+      <div class="section">
+        <h3>Résolution — Horizon fini (T périodes)</h3>
+        <p>On utilise la <strong>récurrence à rebours</strong> (backward induction) :</p>
+        <ol class="steps">
+          <li><p><strong>Dernière période T :</strong> il faut tout manger, pas la peine de garder. V_T(W) = u(W) = ln(W).</p></li>
+          <li><p><strong>Période T−1 :</strong> connaissant V_T, on maximise u(c_{T-1}) + β·V_T(W_{T-1}−c_{T-1}) sur c_{T-1}. On dérive et on égalise à zéro → on trouve c*_{T-1}.</p></li>
+          <li><p><strong>Remonter jusqu'à t=1 :</strong> à chaque étape, on utilise la fonction valeur de la période suivante. La solution est une règle de décision cₜ*(Wₜ) pour chaque période.</p></li>
+        </ol>
+      </div>
+
+      <div class="section">
+        <h3>Horizon infini (T → ∞)</h3>
+        <p>Quand il n'y a pas de "dernière période", on ne peut pas commencer par la fin. Mais si β < 1, les utilités futures deviennent de plus en plus négligeables → le problème converge.</p>
+        <p>La solution devient <strong>stationnaire</strong> : même politique optimale à chaque période. L'équation de Bellman devient :</p>
+        <div class="formula">V(W) = max_{0 ≤ c ≤ W} [ ln(c) + β · V(W − c) ]</div>
+
+        <div class="section">
+          <h4>La méthode "guess and verify"</h4>
+          <p>On "devine" la forme de V(W). Avec u(c) = ln(c), on essaie :</p>
+          <div class="formula">V(W) = A · ln(W) + B</div>
+          <p>On substitue dans l'équation de Bellman, on optimise sur c, et on détermine les constantes A et B en identifiant les coefficients. Le résultat : la politique optimale est de <strong>consommer une fraction constante</strong> (1−β) du gâteau à chaque période.</p>
+        </div>
+
+        <div class="theorem">
+          <div class="thm-label">Résultat de l'exercice</div>
+          <div class="thm-name">Politique optimale log-linéaire</div>
+          <p>Avec u(c) = ln(c) et β ∈ (0,1), la politique optimale est cₜ* = (1−β) · Wₜ. On consomme toujours la même proportion (1−β) du stock restant — et on garde β·Wₜ pour le futur.</p>
+        </div>
+
+        <div class="analogy">
+          <div class="emoji">🍰</div>
+          <p>Intuition : si β = 0.9, tu gardes 90% du gâteau chaque jour et tu en manges 10%. Comme tu gardes toujours 90% du reste, le gâteau rétrécit mais ne finit jamais — et tu manges chaque jour un peu moins.</p>
+        </div>
+      </div>
+    </section>
+
+  </div><!-- /content -->
+</main>
+
+<script>
+  // Progress bar
+  window.addEventListener('scroll', () => {
+    const doc = document.documentElement;
+    const progress = (doc.scrollTop) / (doc.scrollHeight - doc.clientHeight) * 100;
+    document.getElementById('progress').style.width = progress + '%';
+    document.getElementById('backTop').classList.toggle('visible', doc.scrollTop > 400);
+  });
+
+  // Intersection observer for chapter animations
+  const chapters = document.querySelectorAll('.chapter');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+  }, { threshold: 0.05 });
+  chapters.forEach(c => observer.observe(c));
+
+  // Active nav link
+  const navLinks = document.querySelectorAll('.nav-list a');
+  const sectionIds = [...navLinks].map(a => a.getAttribute('href').slice(1));
+
+  window.addEventListener('scroll', () => {
+    let current = '';
+    sectionIds.forEach(id => {
+      const el = document.getElementById(id);
+      if (el && el.getBoundingClientRect().top < 120) current = id;
+    });
+    navLinks.forEach(a => {
+      a.classList.toggle('active', a.getAttribute('href') === '#' + current);
+    });
+  });
+</script>
+</body>
+</html>
